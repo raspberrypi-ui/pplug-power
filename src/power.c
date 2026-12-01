@@ -80,7 +80,7 @@ static void power_button_clicked (GtkWidget *, PowerPlugin *pt);
 static void check_psu (PowerPlugin *pt)
 {
     /* check for CM5 */
-    if (!system ("rcn nonint get_matching_pis 35 > /dev/null")) return;
+    if (!system ("rcn get_matching_pis 35 > /dev/null")) return;
 
     FILE *fp = fopen (POWER_PATH "max_current", "rb");
     int val;
